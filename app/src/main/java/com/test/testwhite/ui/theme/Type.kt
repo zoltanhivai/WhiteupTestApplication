@@ -1,4 +1,4 @@
-package com.test.testwhite.ui.theme
+package com.qqgamer.games.colormemory.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
