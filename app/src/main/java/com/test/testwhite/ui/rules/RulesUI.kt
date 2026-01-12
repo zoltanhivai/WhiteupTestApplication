@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.test.testwhite.ui.components.CommonBackground
 import com.test.testwhite.ui.components.CommonButton
-import com.qqgamer.games.colormemory.ui.theme.TextOnDark
+import com.test.testwhite.ui.theme.TextOnDark
 
 
 @Composable

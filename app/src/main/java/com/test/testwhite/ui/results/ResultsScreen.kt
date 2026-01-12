@@ -1,13 +1,12 @@
 package com.test.testwhite.ui.results
 
 import androidx.compose.runtime.Composable
-import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.navigation.NavController
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 
 @Composable
 fun ResultsScreen(
-    navController: NavController,
-    viewModel: ResultsViewModel = hiltViewModel()
+    viewModel: ResultsViewModel = hiltViewModel(),
+    onBack:()-> Unit
 ) {
-    ResultsUI(bestScore = viewModel.best, onBack = { navController.popBackStack() })
+    ResultsUI(bestScore = viewModel.best, onBack = onBack)
 }

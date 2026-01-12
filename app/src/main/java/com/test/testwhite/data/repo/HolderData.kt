@@ -1,9 +1,9 @@
 package com.test.testwhite.data.repo
 
 import android.content.Context
+import androidx.core.content.edit
 import javax.inject.Inject
 import javax.inject.Singleton
-import androidx.core.content.edit
 
 @Singleton
 class HolderData @Inject constructor(context: Context) {

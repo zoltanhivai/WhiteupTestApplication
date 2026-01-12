@@ -1,32 +1,35 @@
 package com.test.testwhite.ui.splash
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.lifecycle.compose.dropUnlessResumed
-import androidx.navigation.NavController
-import com.qqgamer.games.colormemory.navigation.Menu
+import androidx.compose.ui.platform.LocalContext
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation3.runtime.NavKey
+import com.test.testwhite.navigation.Menu
+import com.test.testwhite.navigation.Web
 
 @Composable
 fun StartScreen(
-    navController: NavController,
+    viewModel: SplashViewModel = hiltViewModel(),
+    navigateTo: (NavKey) -> Unit
 ) {
+    val context = LocalContext.current
+    val navState by viewModel.state.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) {
+        viewModel.getLink(context)
+    }
 
-    var loaderState by remember { mutableStateOf(true) }
-
-
-    WebViewScreen(
-        inLoading = { loaderState = it },
-
-        navigate = dropUnlessResumed {
-            navController.navigate(Menu)
+    LaunchedEffect(navState) {
+        when (val state = navState){
+            LoadingData -> Unit
+            OpenStub -> navigateTo(Menu)
+            is OpenWeb -> navigateTo(Web(link = state.link))
         }
-    )
+    }
 
-
-    if (loaderState) Loader()
+    Loader()
 
 }
 

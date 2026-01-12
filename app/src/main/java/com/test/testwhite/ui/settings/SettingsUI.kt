@@ -23,18 +23,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.test.testwhite.ui.components.CommonBackground
 import com.test.testwhite.ui.components.CommonButton
-import com.qqgamer.games.colormemory.ui.theme.TextOnDark
+import com.test.testwhite.ui.theme.TextOnDark
 
 @Composable
 fun SettingsUI(
     initialMusic: Boolean,
-    initialVibration: Boolean,
     onMusicChange: (Boolean) -> Unit,
-    onVibrationChange: (Boolean) -> Unit,
     onBack: () -> Unit
 ) {
     var music by remember { mutableStateOf(initialMusic) }
-    var vibration by remember { mutableStateOf(initialVibration) }
 
     CommonBackground {
         Column(
@@ -56,16 +53,7 @@ fun SettingsUI(
                 })
             }
 
-            Row(
-                horizontalArrangement = Arrangement.SpaceBetween,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("Vibration", color = TextOnDark, fontSize = 18.sp)
-                Switch(checked = vibration, onCheckedChange = {
-                    vibration = it
-                    onVibrationChange(it)
-                })
-            }
+
 
             Spacer(Modifier.height(24.dp))
             CommonButton(text = "Back", onClick = onBack)
@@ -76,5 +64,5 @@ fun SettingsUI(
 @Preview
 @Composable
 fun PreviewSettingsUI() {
-    SettingsUI(true, true, {}, {}, {})
+    SettingsUI(true, {}, {})
 }

@@ -18,8 +18,8 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import com.qqgamer.games.colormemory.ui.theme.BlueBase
-import com.qqgamer.games.colormemory.ui.theme.BlueHi
+import com.test.testwhite.ui.theme.BlueBase
+import com.test.testwhite.ui.theme.BlueHi
 
 
 @Composable

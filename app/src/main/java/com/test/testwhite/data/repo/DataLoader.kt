@@ -18,12 +18,10 @@ class DataLoader(
     private val conversionListener = object : AppsFlyerConversionListener {
 
         override fun onConversionDataSuccess(data: MutableMap<String, Any>?) {
-//            Log.d("appTAG", "onConversionDataSuccess: $data ")
             clientData.complete(data)
         }
 
         override fun onConversionDataFail(error: String?) {
-//            Log.e("appTAG", "onConversionDataFail: $error")
             clientData.complete(null)
         }
 
@@ -32,7 +30,6 @@ class DataLoader(
         }
 
         override fun onAttributionFailure(error: String?) {
-//            Log.e("appTAG", "onAttributionFailure: $error")
             clientData.complete(null)
         }
     }
@@ -62,9 +59,15 @@ class DataLoader(
         }
     }
 
-    suspend fun getGaid() = withContext(Dispatchers.IO) {
+    suspend fun getGaid(): String = withContext(Dispatchers.IO) {
         try {
-            AdvertisingIdClient.getAdvertisingIdInfo(context).id ?: ""
+            val info = AdvertisingIdClient.getAdvertisingIdInfo(context)
+
+            if (info.isLimitAdTrackingEnabled) {
+                ""
+            } else {
+                info.id ?: ""
+            }
         } catch (e: Exception) {
             ""
         }

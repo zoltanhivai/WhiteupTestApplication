@@ -14,7 +14,4 @@ class SettingsViewModel @Inject constructor(
         get() = prefs.isMusicEnabled
         set(v) { prefs.isMusicEnabled = v }
 
-    var vibration: Boolean
-        get() = prefs.isVibrationEnabled
-        set(v) { prefs.isVibrationEnabled = v }
 }

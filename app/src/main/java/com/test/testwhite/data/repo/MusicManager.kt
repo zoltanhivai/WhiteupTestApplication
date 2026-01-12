@@ -5,7 +5,6 @@ import android.media.MediaPlayer
 import com.test.testwhite.R
 import javax.inject.Inject
 import javax.inject.Singleton
-import kotlin.apply
 
 @Singleton
 class MusicManager @Inject constructor(

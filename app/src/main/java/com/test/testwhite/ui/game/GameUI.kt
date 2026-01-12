@@ -18,23 +18,22 @@ import androidx.compose.ui.unit.sp
 import com.test.testwhite.ui.components.ColorTile
 import com.test.testwhite.ui.components.CommonBackground
 import com.test.testwhite.ui.components.CommonButton
-import com.qqgamer.games.colormemory.ui.theme.AccentYellow
-import com.qqgamer.games.colormemory.ui.theme.BlueBase
-import com.qqgamer.games.colormemory.ui.theme.BlueHi
-import com.qqgamer.games.colormemory.ui.theme.GreenBase
-import com.qqgamer.games.colormemory.ui.theme.GreenHi
-import com.qqgamer.games.colormemory.ui.theme.RedBase
-import com.qqgamer.games.colormemory.ui.theme.RedHi
-import com.qqgamer.games.colormemory.ui.theme.TextOnDark
-import com.qqgamer.games.colormemory.ui.theme.YellowBase
-import com.qqgamer.games.colormemory.ui.theme.YellowHi
+import com.test.testwhite.ui.theme.AccentYellow
+import com.test.testwhite.ui.theme.BlueBase
+import com.test.testwhite.ui.theme.BlueHi
+import com.test.testwhite.ui.theme.GreenBase
+import com.test.testwhite.ui.theme.GreenHi
+import com.test.testwhite.ui.theme.RedBase
+import com.test.testwhite.ui.theme.RedHi
+import com.test.testwhite.ui.theme.TextOnDark
+import com.test.testwhite.ui.theme.YellowBase
+import com.test.testwhite.ui.theme.YellowHi
 
 @Composable
 fun GameUI(
     colorsActive: List<Boolean>,
     isShowing: Boolean,
     isGameOver: Boolean,
-    vibration: Boolean,
     level: Int,
     onStart: () -> Unit,
     onPress: (Int) -> Unit
@@ -102,7 +101,6 @@ private fun PreviewGameUI() {
         isShowing = false,
         isGameOver = false,
         level = 1,
-        vibration = false,
         onStart = {},
         onPress = {}
     )

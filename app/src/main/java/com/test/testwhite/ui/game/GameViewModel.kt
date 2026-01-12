@@ -97,9 +97,6 @@ class GameViewModel @Inject constructor(
 
         }
     }
-
-    fun vibrationEnabled(): Boolean = prefs.isVibrationEnabled
-
     private fun saveBestScore() {
         if (score.value > prefs.bestScore)
             prefs.bestScore = score.value

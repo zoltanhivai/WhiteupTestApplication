@@ -4,13 +4,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
-import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.navigation.NavController
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import kotlinx.coroutines.delay
 
 @Composable
 fun GameScreen(
-    navController: NavController,
     viewModel: GameViewModel = hiltViewModel()
 ) {
     val activeColors = remember { mutableStateListOf(false, false, false, false) }
@@ -30,6 +28,5 @@ fun GameScreen(
         level = viewModel.level.value,
         onStart = { viewModel.startGame() },
         onPress = { viewModel.onColorPressed(it) },
-        vibration = viewModel.vibrationEnabled()
     )
 }

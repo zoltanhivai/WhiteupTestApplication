@@ -21,12 +21,12 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.qqgamer.games.colormemory.ui.theme.BgGradientEnd
-import com.qqgamer.games.colormemory.ui.theme.ButtonDarkBottom
-import com.qqgamer.games.colormemory.ui.theme.ButtonDarkTop
-import com.qqgamer.games.colormemory.ui.theme.ButtonLightBottom
-import com.qqgamer.games.colormemory.ui.theme.ButtonLightTop
-import com.qqgamer.games.colormemory.ui.theme.TextOnDark
+import com.test.testwhite.ui.theme.BgGradientEnd
+import com.test.testwhite.ui.theme.ButtonDarkBottom
+import com.test.testwhite.ui.theme.ButtonDarkTop
+import com.test.testwhite.ui.theme.ButtonLightBottom
+import com.test.testwhite.ui.theme.ButtonLightTop
+import com.test.testwhite.ui.theme.TextOnDark
 
 @Composable
 fun CommonButton(
